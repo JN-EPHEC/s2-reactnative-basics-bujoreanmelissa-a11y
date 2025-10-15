@@ -1,4 +1,5 @@
-import { ScrollView, StyleSheet } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import TodoItem from "../../components/TodoItem";
 
 const USERS_DATA = [
   { id: '1', nom: 'Alice Martin', email: 'alice.martin@email.com' },
@@ -11,9 +12,15 @@ const USERS_DATA = [
 
 export default function HomeScreen() {
   return (
-      <ScrollView>
-        { /* Render the list of users using the UserItem component */ }
-      </ScrollView>
+    <ScrollView contentContainerStyle={styles.container}>
+      <View style={{ padding: 24 }}>
+  <Text style={styles.title}>My To Do List</Text>
+        <TodoItem text="Learn React Native" />
+        <TodoItem text="Build a static UI" />
+        <TodoItem text="Practice with StyleSheet" />
+        <TodoItem text="Commit your homework" />
+      </View>
+    </ScrollView>
   );
 }
 
@@ -27,6 +34,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     textAlign: 'center',
     marginVertical: 20,
+  color: '#001F3F', // navy blue
   },
   item: {
     backgroundColor: '#ffffff',
